@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Lens — Solana Ecosystem Analytics</title>
+<meta name="description" content="Analytics for the long tail of the Solana ecosystem, powered by CoinGecko data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>LongTail Lens</h1>
+      <p>Solana ecosystem analytics, beyond the top 10</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="source-badge" class="badge badge-demo">Loading data…</span>
+    <button id="connect-btn" class="btn btn-primary" type="button">Connect Phantom</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+
+  <section class="grid grid-2">
+    <article class="card">
+      <div class="card-head">
+        <h2>SOL — last 30 days</h2>
+        <span class="muted" id="sol-chart-note">CoinGecko market chart</span>
+      </div>
+      <canvas id="sol-chart" height="240"></canvas>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2>Ecosystem breadth</h2>
+        <span class="muted">Auto-generated from live market data</span>
+      </div>
+      <ul class="insights" id="insights"></ul>
+      <div class="breadth" aria-hidden="true">
+        <div class="breadth-up" id="breadth-up"></div>
+        <div class="breadth-down" id="breadth-down"></div>
+      </div>
+      <p class="muted small" id="breadth-label"></p>
+    </article>
+  </section>
+
+  <section class="grid grid-2">
+    <article class="card">
+      <div class="card-head">
+        <h2>Top movers (24h)</h2>
+        <span class="muted">Solana-ecosystem tokens</span>
+      </div>
+      <canvas id="movers-chart" height="240"></canvas>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2>Trending on CoinGecko</h2>
+        <span class="muted">Search interest, last 24h</span>
+      </div>
+      <ol class="trending" id="trending"></ol>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="card-head wrap">
+      <div>
+        <h2>The long tail</h2>
+        <p class="muted small">
+          Solana-ecosystem tokens ranked by market cap. <strong>Long-tail score</strong> blends
+          turnover (24h volume ÷ market cap), 7-day momentum and liquidity so smaller,
+          actively-traded tokens surface instead of only the giants.
+        </p>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search token…" aria-label="Search token">
+        <select id="filter" aria-label="Filter">
+          <option value="all">All tokens</option>
+          <option value="gainers">Gainers (24h)</option>
+          <option value="losers">Losers (24h)</option>
+          <option value="longtail">Long tail only (rank &gt; 10)</option>
+        </select>
+        <select id="sort" aria-label="Sort by">
+          <option value="market_cap">Sort: market cap</option>
+          <option value="score">Sort: long-tail score</option>
+          <option value="change24">Sort: 24h change</option>
+          <option value="volume">Sort: 24h volume</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="tokens">
+        <thead>
+          <tr>
+            <th>#</th><th>Token</th><th class="num">Price</th>
+            <th class="num">24h</th><th class="num">7d</th>
+            <th class="num">Market cap</th><th class="num">Volume 24h</th>
+            <th class="num">Turnover</th><th class="num">Score</th><th>7d trend</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid grid-2">
+    <article class="card" id="wallet-card">
+      <div class="card-head">
+        <h2>Your Solana wallet</h2>
+        <span class="muted">Read-only · public address only</span>
+      </div>
+      <div id="wallet-empty">
+        <p class="muted">
+          Connect Phantom to see your on-chain SOL balance valued with CoinGecko prices.
+          LongTail Lens never asks for a seed phrase and cannot move funds.
+        </p>
+        <div class="lookup">
+          <input id="address-input" type="text" placeholder="…or paste any Solana address" aria-label="Solana address">
+          <button id="lookup-btn" class="btn" type="button">Look up</button>
+        </div>
+      </div>
+      <div id="wallet-result" hidden>
+        <p class="wallet-address" id="wallet-address"></p>
+        <div class="wallet-stats">
+          <div><span class="muted small">SOL balance</span><strong id="wallet-sol">—</strong></div>
+          <div><span class="muted small">USD value</span><strong id="wallet-usd">—</strong></div>
+          <div><span class="muted small">Source</span><strong>Solana RPC + CoinGecko</strong></div>
+        </div>
+        <button id="disconnect-btn" class="btn btn-ghost" type="button">Disconnect</button>
+      </div>
+      <p class="error" id="wallet-error" role="alert"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2>Category context</h2>
+        <span class="muted">Where Solana sits in the market</span>
+      </div>
+      <div id="categories"></div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Built for the CoinGecko <em>Long Tail: Analytics, Data &amp; Media</em> hackathon on Superteam Earn.
+    Market data by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>;
+    wallet balances read from the public Solana JSON-RPC. Not financial advice.
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
